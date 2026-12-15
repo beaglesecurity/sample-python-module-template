@@ -26,7 +26,7 @@ jobs:
           moduleName=${{ github.event.repository.name }}
           moduleName=${moduleName::-7}
           cp dist/* pypi/$moduleName/
-          pypiUrl=https://pypi.beaglesecure.com/$moduleName/
+          pypiUrl=${{ secrets.PYPI_URL }}/$moduleName/
           files=($(ls dist))
           cd pypi
           lines=$(wc -l $moduleName/index.html | awk '{ print $1 }')
